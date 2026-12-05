@@ -1,0 +1,13 @@
+services:
+  db:
+    image:  postgres:17
+    environment:
+      POSTGRES_USER: tyre
+      POSTGRES_PASSWORD: tyre
+      POSTGRES_DB: tyre_tracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
