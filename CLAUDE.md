@@ -35,4 +35,10 @@ Layering: `routers/` → `services/` → `models/` (schemas in `schemas/`).
 
 ## Testing
 
-`tests/conftest.py` builds an in-memory SQLite engine (`StaticPool`) per test and overrides the `get_session` and `get_acc_id` dependencies, so tests run as account id 1 with no auth. The `tyre` fixture creates a michelin pilot with 1 in `unit` and 4 in `van`.
+Tests run against real Postgres and need Docker running (not the compose db). In `tests/conftest.py`:
+
+- `pg_url` (session-scoped) starts one `PostgresContainer("postgres:17", driver="psycopg")` per run; `db_engine` (session-scoped) creates the tables once.
+- `session` wraps each test in an outer transaction on one connection, with `join_transaction_mode="create_savepoint"`, so route `commit()`s only release a savepoint. The outer transaction is rolled back after the test, so nothing leaks between tests.
+- `account` creates a real `Account` (Postgres enforces foreign keys). `client` overrides `get_session` and `get_acc_id` with that account's id, so there's no auth. Never hardcode account ids: sequences don't roll back, so ids differ from test to test. Use `account.id`.
+- `tyre` creates a michelin pilot with 1 in `unit` and 4 in `van`.
+- Row-locking (`with_for_update()`) tests will need separate connections that really commit, outside this rollback wrapper.

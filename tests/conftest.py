@@ -1,27 +1,46 @@
 import pytest
 from sqlmodel import SQLModel, create_engine, Session
-from sqlmodel.pool import StaticPool
 from fastapi.testclient import TestClient
 from app.main import app
 from app.dependencies.database import get_session
 from app.dependencies.auth_flow import get_acc_id
 from collections.abc import Iterator
+from testcontainers.community.postgres import PostgresContainer
+from app.models import Account
+
+@pytest.fixture(scope="session")
+def pg_url():
+    with PostgresContainer("postgres:17", driver="psycopg") as pg:
+        yield pg.get_connection_url()
+
+@pytest.fixture(scope="session")
+def db_engine(pg_url):
+        engine = create_engine(pg_url)
+        SQLModel.metadata.create_all(engine)
+        yield engine
+        engine.dispose()
 
 @pytest.fixture
-def session():
-    engine = create_engine(
-        url="sqlite://",
-        connect_args={"check_same_thread": False},
-        poolclass=StaticPool
-    )
-    SQLModel.metadata.create_all(engine)
-    with Session(engine) as s:
-        yield s
+def session(db_engine):
+    with db_engine.connect() as conn:
+         outer = conn.begin()
+
+         with Session(bind=conn, join_transaction_mode="create_savepoint") as s:
+              yield s
+         outer.rollback()
 
 @pytest.fixture
-def client(session: Session)-> Iterator[TestClient]:
+def account(session: Session) -> Account:
+    acc = Account(acc_name="test-account")
+    session.add(acc)
+    session.commit()
+    return acc
+
+@pytest.fixture
+def client(session: Session, account: Account)-> Iterator[TestClient]:
     app.dependency_overrides[get_session] = lambda: session
-    app.dependency_overrides[get_acc_id] = lambda: 1
+    acc_id = account.id
+    app.dependency_overrides[get_acc_id] = lambda: acc_id
     yield TestClient(app)
     app.dependency_overrides.clear()
 
