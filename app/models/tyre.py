@@ -3,6 +3,12 @@ from typing import Annotated
 from sqlmodel import Relationship, SQLModel, Field, UniqueConstraint, CheckConstraint
 
 class Tyre(TyreBase, table=True):
+    __table_args__= (
+        UniqueConstraint(
+            "make","model","width","aspect_ratio","rim","speed_rating",
+            name="unique_tyre"
+        ),
+    )
     id: int | None = Field(default=None, primary_key=True)
     stocks: list["StockLocation"] = Relationship(back_populates="tyre")
     def get_stock_total(self, acc_id: int) -> int:
@@ -16,7 +22,7 @@ class StockLocation(SQLModel, table=True):
         ),
         CheckConstraint(
             "amount >= 0",
-            name="Check_stock_positive"
+            name="amount_non_negative"
         )
     )
     id: int | None = Field(default=None, primary_key=True)

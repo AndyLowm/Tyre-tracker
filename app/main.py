@@ -3,18 +3,12 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from app.app_info import description, title
 from app.routers import tyres, views, logins
-from contextlib import asynccontextmanager
-from app.dependencies.database import create_db_and_tables
 from app.exceptions import TyreTrackerError
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    create_db_and_tables()
-    yield
+
 
 app = FastAPI(
     description= description,
-    title= title,
-    lifespan=lifespan
+    title= title
 )
 
 @app.exception_handler(TyreTrackerError)
