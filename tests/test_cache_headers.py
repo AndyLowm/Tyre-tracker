@@ -7,7 +7,7 @@ def test_html_pages_are_not_cached(client: TestClient):
 
 
 def test_json_responses_keep_default_caching(client: TestClient, tyre: dict):
-    res = client.get(f"/tyre/check-stock/{tyre['tyre_id']}")
+    res = client.get(f"/api/tyre/check-stock/{tyre['tyre_id']}")
     assert res.status_code == 200
     assert "cache-control" not in res.headers
 

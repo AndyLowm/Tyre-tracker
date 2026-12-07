@@ -31,5 +31,5 @@ async def no_cache_html(request: Request, call_next):
 app.mount('/static', StaticFiles(directory='app/static'), name='static')
 # Add webpage router and remove from schema
 app.include_router(views.router, include_in_schema=False)
-app.include_router(tyres.router)
+app.include_router(tyres.router, prefix="/api")
 app.include_router(logins.router)

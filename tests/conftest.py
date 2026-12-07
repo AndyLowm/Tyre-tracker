@@ -53,6 +53,6 @@ TYRE  = {
 @pytest.fixture
 def tyre(client: TestClient) -> dict:
     """ A tyre already in the db with 1 in unit and 4 in van """
-    res = client.post(url="/tyre/add-tyre", json=TYRE)
+    res = client.post(url="/api/tyre/add-tyre", json=TYRE)
     assert res.status_code == 201
     return res.json()
