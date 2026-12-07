@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from app.app_info import description, title
-from app.routers import tyres, views, logins
+from app.routers import tyres, views, logins, auth
 from app.exceptions import TyreTrackerError
 
 
@@ -33,3 +33,4 @@ app.mount('/static', StaticFiles(directory='app/static'), name='static')
 app.include_router(views.router, include_in_schema=False)
 app.include_router(tyres.router, prefix="/api")
 app.include_router(logins.router)
+app.include_router(auth.router, prefix="/api")

@@ -44,6 +44,16 @@ def client(session: Session, account: Account)-> Iterator[TestClient]:
     yield TestClient(app)
     app.dependency_overrides.clear()
 
+@pytest.fixture
+def anon_client(session: Session) -> Iterator[TestClient]:
+    """
+    A client with real auth: only the session is overridden, so get_acc_id
+    reads the cookie. https so a secure cookie is sent back on later requests.
+    """
+    app.dependency_overrides[get_session] = lambda: session
+    yield TestClient(app, base_url="https://testserver")
+    app.dependency_overrides.clear()
+
 TYRE  = {
     "make": "michelin", "model": "pilot",
     "width": 205, "aspect_ratio": 55, "rim": 16, "speed_rating": "v",

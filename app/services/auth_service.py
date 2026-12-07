@@ -4,7 +4,7 @@ from pwdlib import PasswordHash
 from sqlmodel import select
 from sqlalchemy.exc import IntegrityError
 from app.services.utils import normalise_string
-from app.exceptions import InvalidCredentialsError, SignUpError
+from app.exceptions import InvalidCredentialsError, SignUpError, UserNotFoundError
 
 hasher = PasswordHash.recommended()
 DUMMY_HASH = hasher.hash("not-a-real-password")
@@ -71,3 +71,12 @@ def verify_user(
     if user is None or not password_ok:
         raise InvalidCredentialsError("Invalid username or password")
     return user.acc_id
+
+def get_username(session: Session_Dep, acc_id: int)-> str:
+    """ Returns the username of use based off account id """
+    username = session.exec(
+        select(User.username)
+        .where(User.acc_id == acc_id)).first()
+    if username is None:
+        raise UserNotFoundError("User not found!")
+    return username
