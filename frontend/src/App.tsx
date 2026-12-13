@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import { LoginForm } from './LoginForm'
+import { Home } from './Home';
 
 function App() {
   const [user, setUser] = useState<string | null>(null);
@@ -37,18 +38,9 @@ function App() {
   }, []);
 
   if(loading) return <p>Loading...</p>;
-  return (
-    <>
-      { !user ? (
-        <LoginForm onLogin={setUser} />
-      ) : (
-        <>
-          <p>{user}</p> 
-          <button onClick={handleLogout}>Log Out</button>
-        </>
-      )}
-    </>
-  )
+  return user 
+  ? <Home user={user} onLogout = {handleLogout} /> 
+  : <LoginForm onLogin={setUser} />
 }
 
 export default App
