@@ -4,6 +4,8 @@ import { LoginForm } from './LoginForm'
 
 function App() {
   const [user, setUser] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     const getUser = async () => {
       try {
@@ -13,11 +15,16 @@ function App() {
           setUser(data.username)
         }  
       }
-      catch { /* Stay logged out */ }
+      catch { /* Stay logged out */ 
+      }
+      finally {
+        setLoading(false)
+      }
     };
     getUser();
   }, []);
 
+  if(loading) return <p>Loading...</p>;
   return (
     <>
       { !user ? <LoginForm onLogin={setUser} />: <p>{user}</p> }
