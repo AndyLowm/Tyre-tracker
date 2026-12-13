@@ -6,6 +6,18 @@ function App() {
   const [user, setUser] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const handleLogout = async () => {
+    try{
+      const res = await fetch("/api/auth/logout",{
+        method: "POST"
+      });
+      if(res.ok) {
+        setUser(null)
+      }
+    }
+    catch { /* Network error: stay logged in */ }
+  };
+
   useEffect(() => {
     const getUser = async () => {
       try {
@@ -27,7 +39,14 @@ function App() {
   if(loading) return <p>Loading...</p>;
   return (
     <>
-      { !user ? <LoginForm onLogin={setUser} />: <p>{user}</p> }
+      { !user ? (
+        <LoginForm onLogin={setUser} />
+      ) : (
+        <>
+          <p>{user}</p> 
+          <button onClick={handleLogout}>Log Out</button>
+        </>
+      )}
     </>
   )
 }
