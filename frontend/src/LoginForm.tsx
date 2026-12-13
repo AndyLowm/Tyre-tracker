@@ -1,17 +1,41 @@
 import { useState, type SubmitEvent } from "react";
 
-export function LoginForm() {
+interface User {
+    username: string
+};
+interface LoginProps {
+    onLogin: (username: string) => void;
+}
+export function LoginForm({ onLogin }: LoginProps) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
-
-    const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+    
+    const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
+        setError("")
         const payload = {
             username,
             password
+        };
+
+        try {
+            const res = await fetch("/api/auth/login",{
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(payload)
+            });
+            if(!res.ok) {
+                const data = await res.json();
+                setError(typeof data.detail === "string" ? data.detail : "Login Failed");
+                return
+            };
+            const data: User = await res.json();
+            onLogin(data.username);
         }
-        console.log(payload)
+        catch {
+            setError("Something went wrong! Try again.")
+        };
     };
 
     return (
