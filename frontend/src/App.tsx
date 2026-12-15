@@ -42,9 +42,10 @@ function App() {
   if(loading) return <p>Loading...</p>;
   return (
     <Routes>
-      <Route path="/" element= {user ? <Home user={user} onLogout={handleLogout}/> : < Navigate to="/login" replace/>}/>
-      <Route path="/login" element= {<LoginForm onLogin={setUser}/>}/>
-      <Route path="/signup" element= {<SignUpForm onSignUp={setUser}/>}/>
+      <Route path="/" element= {user ? <Home user={user} onLogout={handleLogout}/> : <Navigate to="/login" replace/>}/>
+      <Route path="/login" element= {user ? <Navigate to="/" replace/> : <LoginForm onLogin={setUser}/>}/>
+      <Route path="/signup" element= {user ? <Navigate to="/" replace/> : <SignUpForm onSignUp={setUser}/>}/>
+      <Route path="*" element= {<Navigate to="/" replace/>}/>
     </Routes>
   )
 }
