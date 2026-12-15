@@ -1,4 +1,5 @@
 import { useState, type SubmitEvent } from "react";
+import { Link } from "react-router";
 
 interface SignUpRequest {
     username: string;
@@ -8,14 +9,13 @@ interface SignUpRequest {
 
 interface SignUpProps {
     onSignUp: (username: string) => void;
-    onShowLogin: () => void;
 };
 
 interface User {
     username: string
 };
 
-export function SignUpForm({onSignUp, onShowLogin}: SignUpProps) {
+export function SignUpForm({onSignUp}: SignUpProps) {
     const [username, setUsername] = useState("");
     const [pw, setPw] = useState("");
     const [confirmPw, setConfirmPw] = useState("");
@@ -67,7 +67,7 @@ export function SignUpForm({onSignUp, onShowLogin}: SignUpProps) {
             </form>
             {error && <p>{error}</p>}
             <p>Already have an account?</p>
-            <button type="button" onClick={ onShowLogin }>Log in</button>
+            <Link to="/login">Log In</Link>
         </>
     )
 }

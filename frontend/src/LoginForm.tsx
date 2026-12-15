@@ -1,13 +1,13 @@
 import { useState, type SubmitEvent } from "react";
+import { Link } from "react-router";
 
 interface User {
     username: string
 };
 interface LoginProps {
     onLogin: (username: string) => void;
-    onShowSignUp: () => void;
 }
-export function LoginForm({ onLogin, onShowSignUp }: LoginProps) {
+export function LoginForm({ onLogin }: LoginProps) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -54,7 +54,7 @@ export function LoginForm({ onLogin, onShowSignUp }: LoginProps) {
             </form>
             {error && <p>{error}</p>}
             <p>Don't have an account?</p>
-            <button type="button" onClick={onShowSignUp}>Sign Up</button>
+            <Link to="/signup">Sign Up</Link>
         </>
     )
 }

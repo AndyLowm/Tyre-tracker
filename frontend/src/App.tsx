@@ -3,11 +3,11 @@ import './App.css'
 import { LoginForm } from './LoginForm'
 import { Home } from './Home';
 import { SignUpForm } from './SignUpForm';
+import { Navigate, Route, Routes } from 'react-router';
 
 function App() {
   const [user, setUser] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [showSignUp, setShowSignUp] = useState(false);
 
   const handleLogout = async () => {
     try{
@@ -16,7 +16,6 @@ function App() {
       });
       if(res.ok) {
         setUser(null);
-        setShowSignUp(false)
       }
     }
     catch { /* Network error: stay logged in */ }
@@ -41,10 +40,13 @@ function App() {
   }, []);
 
   if(loading) return <p>Loading...</p>;
-  return user 
-  ? <Home user={user} onLogout = {handleLogout} /> 
-  : showSignUp ? <SignUpForm onSignUp={setUser} onShowLogin={() => setShowSignUp(false)}/>
-  : <LoginForm onLogin={setUser} onShowSignUp={() => setShowSignUp(true)} />
+  return (
+    <Routes>
+      <Route path="/" element= {user ? <Home user={user} onLogout={handleLogout}/> : < Navigate to="/login" replace/>}/>
+      <Route path="/login" element= {<LoginForm onLogin={setUser}/>}/>
+      <Route path="/signup" element= {<SignUpForm onSignUp={setUser}/>}/>
+    </Routes>
+  )
 }
 
 export default App
