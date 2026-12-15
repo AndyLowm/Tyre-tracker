@@ -5,12 +5,13 @@ interface User {
 };
 interface LoginProps {
     onLogin: (username: string) => void;
+    onShowSignUp: () => void;
 }
-export function LoginForm({ onLogin }: LoginProps) {
+export function LoginForm({ onLogin, onShowSignUp }: LoginProps) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
-    
+
     const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
         setError("")
@@ -52,6 +53,8 @@ export function LoginForm({ onLogin }: LoginProps) {
                 <button type="submit">Log In</button>
             </form>
             {error && <p>{error}</p>}
+            <p>Don't have an account?</p>
+            <button type="button" onClick={onShowSignUp}>Sign Up</button>
         </>
     )
 }
