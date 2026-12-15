@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import { LoginForm } from './LoginForm'
-import { Home } from './Home';
-import { SignUpForm } from './SignUpForm';
+import { LoginForm } from './pages/LoginFormPage'
+import { Home } from './pages/HomePage';
+import { SignUpForm } from './pages/SignUpFormPage';
 import { Navigate, Route, Routes } from 'react-router';
+import { registerOnUnauthorized, apiFetch } from './api/auth';
 
 function App() {
   const [user, setUser] = useState<string | null>(null);
@@ -11,7 +12,7 @@ function App() {
 
   const handleLogout = async () => {
     try{
-      const res = await fetch("/api/auth/logout",{
+      const res = await apiFetch("/api/auth/logout",{
         method: "POST"
       });
       if(res.ok) {
@@ -22,9 +23,10 @@ function App() {
   };
 
   useEffect(() => {
+    registerOnUnauthorized(()=> setUser(null));
     const getUser = async () => {
       try {
-        const res = await fetch("/api/auth/me");
+        const res = await apiFetch("/api/auth/me");
         if(res.ok) {
           const data = await res.json()
           setUser(data.username)
