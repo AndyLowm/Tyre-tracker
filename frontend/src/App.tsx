@@ -5,6 +5,7 @@ import { Home } from './pages/HomePage';
 import { SignUpForm } from './pages/SignUpFormPage';
 import { Navigate, Route, Routes } from 'react-router';
 import { registerOnUnauthorized, apiFetch } from './api/auth';
+import { SearchPage } from './pages/SearchPage';
 
 function App() {
   const [user, setUser] = useState<string | null>(null);
@@ -47,6 +48,7 @@ function App() {
       <Route path="/" element= {user ? <Home user={user} onLogout={handleLogout}/> : <Navigate to="/login" replace/>}/>
       <Route path="/login" element= {user ? <Navigate to="/" replace/> : <LoginForm onLogin={setUser}/>}/>
       <Route path="/signup" element= {user ? <Navigate to="/" replace/> : <SignUpForm onSignUp={setUser}/>}/>
+      <Route path="/search" element= {user ? <SearchPage/>: <Navigate to="/" replace/>}/>
       <Route path="*" element= {<Navigate to="/" replace/>}/>
     </Routes>
   )
