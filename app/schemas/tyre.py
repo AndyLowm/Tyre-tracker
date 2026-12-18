@@ -15,6 +15,7 @@ class TyreBase(SQLModel):
 
 class TyreCostPublic(TyreBase):
     cost_price: Decimal
+    tyre_id: int
 
 class TyreCreate(TyreBase):
     cost_price: float = Field(gt=0)

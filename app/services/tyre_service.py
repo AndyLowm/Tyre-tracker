@@ -295,6 +295,7 @@ def tyre_search(
         tyre_obj, cp = res
         tyre_dict = tyre_obj.model_dump(exclude={"stocks"})
         tyre_dict["cost_price"] = cp
+        tyre_dict["tyre_id"] = tyre_obj.id
         tyre_list.append(tyre_dict)
     return tyre_list
 
