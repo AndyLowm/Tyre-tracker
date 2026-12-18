@@ -3,6 +3,12 @@ import { useParams } from "react-router"
 import { apiFetch } from "../api/auth";
 
 interface TyreStockResult {
+    make: string;
+    model: string;
+    width: number;
+    aspect_ratio: number;
+    rim: number;
+    speed_rating: string;
     stock_locations: Record<string, number>;
     total_stock: number;
 }
@@ -38,6 +44,8 @@ export function TyreStockPage () {
     if(!tyreStock ) return <p>Tyres Stocks Loading...</p>
     return (
         <div>
+            <h1>{tyreStock.make} {tyreStock.model}</h1>
+            <p>{tyreStock.width}/{tyreStock.aspect_ratio} R{tyreStock.rim} {tyreStock.speed_rating}</p>
             <p>{tyreStock.total_stock} In Stock</p>
             {Object.entries(tyreStock.stock_locations).map(([loc, amount]) => {
                 return (
