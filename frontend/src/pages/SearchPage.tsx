@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { apiFetch } from "../api/auth";
+import { Link } from "react-router";
 
 interface TyreResult {
     tyre_id: number;
@@ -91,7 +92,9 @@ export function SearchPage() {
             <ul>
                 {tyreData.map( tyre => 
                 <li key={tyre.tyre_id}>
+                    <p>{tyre.make} - {tyre.model}</p>
                     <p>{tyre.width}/{tyre.aspect_ratio} R{tyre.rim} {tyre.speed_rating} - £{tyre.cost_price}</p>
+                    <Link to={`/tyre-stock/tyre/${tyre.tyre_id}`}>Check Stock</Link>
                 </li>
             )}
             </ul>
