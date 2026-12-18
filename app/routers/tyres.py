@@ -83,22 +83,14 @@ def search_for_tyre(
 @router.get(
     '/check-stock/{tyre_id}',
     status_code= status.HTTP_200_OK,
-    response_model= schemas.TyreStockPublic
+    response_model= schemas.TyreStockDetailPublic
     )
 def get_tyre_stocks(
         session: Session_Dep,
         acc_id: Annotated[int, Depends(get_acc_id)],
         tyre_id: Annotated[int, Path()]
-) -> schemas.TyreStockPublic:
-    try:
-        tyre_stocks = TyreService.get_tyre_by_id(session, tyre_id, acc_id)
-    except LookupError as e:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail= str(e))
-    stock_public = schemas.TyreStockPublic(
-        stock_locations= tyre_stocks,
-        total_stock= sum(n for n in tyre_stocks.values())
-        )
-    return stock_public
+) -> schemas.TyreStockDetailPublic:
+    return TyreService.get_tyre_by_id(session, tyre_id, acc_id)
 
 @router.patch(
         '/move-stock/{tyre_id}', 

@@ -46,6 +46,10 @@ class TyreStockPublicBase(BaseModel):
 class TyreStockPublic(TyreStockPublicBase):
     total_stock: int
 
+class TyreStockDetailPublic(TyreBase):
+    stock_locations: dict[normalised_string, int]
+    total_stock: int
+
 class TyreInventoryPublic(TyreBase):
     cost_price: Decimal = Field(gt=0)
     total_stock: int = Field(ge=0, default=0)

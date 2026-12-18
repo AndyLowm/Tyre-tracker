@@ -9,5 +9,6 @@ from .tyre import (
     TyreStockAdjustmentRequest,
     TyreStockPublic,
     StockMove,
-    TyreStockPublicBase
+    TyreStockPublicBase,
+    TyreStockDetailPublic
     )

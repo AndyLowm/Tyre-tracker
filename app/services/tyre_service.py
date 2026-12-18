@@ -299,22 +299,27 @@ def tyre_search(
         tyre_list.append(tyre_dict)
     return tyre_list
 
-def get_tyre_by_id(session: Session, tyre_id: int, acc_id: int) -> dict[str,int]:
+def get_tyre_by_id(session: Session, tyre_id: int, acc_id: int) -> schemas.TyreStockDetailPublic:
     """
-    Get stock data of tyre via tyre id and acc id
+    Get tyre details and stock data via tyre id and acc id
     
     Error handling:
-        Raises LookupError if tyre or acc not found
+        Raises TyreNotFoundError if the account has no stock rows for the tyre
     """
     statement = select(models.StockLocation)
     statement = statement.where((models.StockLocation.tyre_id == tyre_id) & (models.StockLocation.acc_id == acc_id))
     stock_data = session.exec(statement).all()
     if not stock_data:
-        raise LookupError("No stocks found")
+        raise TyreNotFoundError("No stocks found")
+    tyre = session.get(models.Tyre, tyre_id)
     stocks = {}
     for stock in stock_data:
         stocks[stock.location_name] = stock.amount
-    return stocks
+    return schemas.TyreStockDetailPublic(
+        **tyre.model_dump(),
+        stock_locations=stocks,
+        total_stock=sum(stocks.values()),
+    )
 
 def move_stock(session: Session, tyre_id: int, acc_id: int, payload: schemas.StockMove)-> dict[str,models.StockLocation]:  
     """ 
