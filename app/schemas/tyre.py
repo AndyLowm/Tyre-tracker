@@ -3,7 +3,7 @@ from typing import Annotated
 from sqlmodel import SQLModel, Field
 from decimal import Decimal
 
-from app.services.utils import normalised_string, optional_normalised_string, normalise_string
+from app.services.utils import normalised_string, optional_normalised_string, normalise_string, location_name
 
 class TyreBase(SQLModel):
     make: normalised_string
@@ -19,7 +19,7 @@ class TyreCostPublic(TyreBase):
 
 class TyreCreate(TyreBase):
     cost_price: float = Field(gt=0)
-    location_stock: dict[normalised_string, int] = Field(default_factory=dict)
+    location_stock: dict[location_name, int] = Field(default_factory=dict)
 
 class TyreCreateConfirm(TyreBase):
     tyre_id: int 
@@ -35,7 +35,7 @@ class TyreSearch(BaseModel):
     speed_rating: optional_normalised_string = None
 
 class TyreStockAdjustment(BaseModel):
-    location_amount: dict[normalised_string, NonNegativeInt] = Field(default_factory=dict)
+    location_amount: dict[location_name, NonNegativeInt] = Field(default_factory=dict)
 
 class TyreStockAdjustmentRequest(TyreStockAdjustment):
     cost_price: Decimal = Field(gt=0)
