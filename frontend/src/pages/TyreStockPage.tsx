@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router"
 import { apiFetch } from "../api/auth";
 import { AddStockForm } from "../components/AddStockForm";
+import { AddNewStockLocationForm } from "../components/AddNewStockLocationForm";
 
 interface TyreStockResult {
     make: string;
@@ -58,7 +59,8 @@ export function TyreStockPage () {
                 )
             })}
         </div>
-        <AddStockForm tyre_id={tyreId} locations={Object.keys(tyreStock.stock_locations)} updateStock={() => setRefreshTyreStock(prev => (prev + 1))}/>
+        <AddStockForm key={tyreId} tyre_id={tyreId} locations={Object.keys(tyreStock.stock_locations)} updateStock={() => setRefreshTyreStock(prev => (prev + 1))}/>
+        <AddNewStockLocationForm tyre_id={tyreId} updateStock={() => setRefreshTyreStock(prev => (prev + 1))}/>
         </>
     )
 }
