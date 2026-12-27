@@ -10,6 +10,7 @@ export function Home({user, onLogout}: HomeProps) {
         <>
             <p>{user}</p> 
             <Link to={"/search"}>Search Tyres</Link>
+            <Link to={"/create-tyre"}>Create Tyre</Link>
             <button onClick={onLogout}>Log Out</button>
         </>
     )

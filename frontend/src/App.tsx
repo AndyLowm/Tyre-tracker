@@ -7,6 +7,7 @@ import { Navigate, Route, Routes } from 'react-router';
 import { registerOnUnauthorized, apiFetch } from './api/auth';
 import { SearchPage } from './pages/SearchPage';
 import { TyreStockPage } from './pages/TyreStockPage';
+import { AddTyrePage } from './pages/AddTyrePage';
 
 function App() {
   const [user, setUser] = useState<string | null>(null);
@@ -51,6 +52,7 @@ function App() {
       <Route path="/signup" element= {user ? <Navigate to="/" replace/> : <SignUpForm onSignUp={setUser}/>}/>
       <Route path="/search" element= {user ? <SearchPage/>: <Navigate to="/" replace/>}/>
       <Route path="/tyre-stock/tyre/:tyreId" element= {user ? <TyreStockPage/>: <Navigate to="/" replace/>}/>
+      <Route path="/create-tyre" element= {user ? <AddTyrePage/>: <Navigate to="/" replace/>}/>
       <Route path="*" element= {<Navigate to="/" replace/>}/>
     </Routes>
   )
