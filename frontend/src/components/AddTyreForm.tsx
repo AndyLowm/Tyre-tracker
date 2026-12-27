@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type SubmitEvent } from "react"
 import { apiFetch } from "../api/auth";
+import { toast } from "sonner";
 
 interface CreateTyreRequest {
     make: string;
@@ -98,6 +99,9 @@ export function AddTyreForm () {
             const data: TyreCreateResult = await res.json();
             setTyreConfirm(data);
             setFormValues(EMPTY_FORM);
+            toast.success("Tyre Stock Added", {
+                description: `${data.make} ${data.model}, ${data.stock_total} in stock`,
+            });
         }
         catch {
             setError("Tyre creation failed, please try again");

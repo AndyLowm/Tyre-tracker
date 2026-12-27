@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { apiFetch } from "../api/auth";
+import { toast } from "sonner";
 
 interface AddStockProps {
     tyre_id: string;
@@ -15,6 +16,17 @@ interface AddStockFormValues {
 interface AddStockRequest {
     location_amount: Record<string,number>;
     cost_price: number;
+}
+
+interface AddStockResult {
+    make: string;
+    model: string;
+    width: number;
+    aspect_ratio: number;
+    rim: number;
+    speed_rating: string;
+    cost_price: string;
+    total_stock: number;
 }
 
 export function AddStockForm({tyre_id, locations, updateStock}: AddStockProps) {
@@ -42,8 +54,13 @@ export function AddStockForm({tyre_id, locations, updateStock}: AddStockProps) {
                 Object.entries(formValues.location_amount).filter(([,v]) => v !== "").map( ([k,v]) => [k,Number(v)])
             )
         };
-        const payload = JSON.stringify(cleanPayload);
+
         try {
+            if (Object.keys(cleanPayload.location_amount).length === 0) {
+                setError("Enter a quantity for at least one location");
+                return;
+            }
+            const payload = JSON.stringify(cleanPayload);
             const res = await apiFetch(`/api/tyre/add-stock/${tyre_id}`, {
                 method : "PATCH",
                 headers: { "Content-Type" : "application/json"},
@@ -54,6 +71,11 @@ export function AddStockForm({tyre_id, locations, updateStock}: AddStockProps) {
                 setError(typeof data.detail === "string" ? data.detail : "Stock addition failed please try again")
                 return
             }
+            const data:AddStockResult = await res.json();
+            const { total_stock, make, model} = data;
+            toast.success("Stock Added", {
+                description: `${total_stock} ${make} ${model} currently in stock`
+            });
             updateStock();
             setFormValues({location_amount: {}, cost_price: ""});
         }

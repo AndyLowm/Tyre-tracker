@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { apiFetch } from "../api/auth";
+import { toast } from "sonner";
 
 
 interface AddNewStockLocationProps {
@@ -15,6 +16,17 @@ interface AddStockFormValues {
 interface AddStockRequest {
     location_amount: Record<string,number>;
     cost_price: number;
+}
+
+interface AddStockResult {
+    make: string;
+    model: string;
+    width: number;
+    aspect_ratio: number;
+    rim: number;
+    speed_rating: string;
+    cost_price: string;
+    total_stock: number;
 }
 
 export function AddNewStockLocationForm( {tyre_id, updateStock}: AddNewStockLocationProps) {
@@ -60,6 +72,11 @@ export function AddNewStockLocationForm( {tyre_id, updateStock}: AddNewStockLoca
                 setError(typeof data.detail === "string" ? data.detail : "Failed to create new stock location, please try again")
                 return
             }
+            const data:AddStockResult = await res.json();
+            const { total_stock, make, model} = data;
+            toast.success("Stock Added", {
+                description: `${total_stock} ${make} ${model} currently in stock`
+            });
             updateStock();
             setFormValues({location_amount: {}, cost_price: ""});
         }
