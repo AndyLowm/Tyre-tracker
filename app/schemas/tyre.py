@@ -18,7 +18,7 @@ class TyreCostPublic(TyreBase):
     tyre_id: int
 
 class TyreCreate(TyreBase):
-    cost_price: float = Field(gt=0)
+    cost_price: Decimal = Field(gt=0)
     location_stock: dict[location_name, int] = Field(default_factory=dict)
 
 class TyreCreateConfirm(TyreBase):

@@ -70,7 +70,7 @@ def create_cp_dict(
 
 def create_tyre_confirm_model(
     tyre_data: models.Tyre,
-    cost_price: float,
+    cost_price: Decimal,
     stock_total: int
 )-> schemas.TyreCreateConfirm:
     """ Creates a tyre cofirmation model """
