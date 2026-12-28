@@ -8,6 +8,7 @@ import { registerOnUnauthorized, apiFetch } from './api/auth';
 import { SearchPage } from './pages/SearchPage';
 import { TyreStockPage } from './pages/TyreStockPage';
 import { AddTyrePage } from './pages/AddTyrePage';
+import { RequireAuth } from './components/RequireAuth';
 
 function App() {
   const [user, setUser] = useState<string | null>(null);
@@ -47,12 +48,14 @@ function App() {
   if(loading) return <p>Loading...</p>;
   return (
     <Routes>
-      <Route path="/" element= {user ? <Home user={user} onLogout={handleLogout}/> : <Navigate to="/login" replace/>}/>
+      <Route element={<RequireAuth user={user}/>}>
+        <Route path="/" element= {<Home user={user!} onLogout={handleLogout}/>}/>
+        <Route path="/search" element= {<SearchPage/>}/>
+        <Route path="/tyre-stock/tyre/:tyreId" element= {<TyreStockPage/>}/>
+        <Route path="/create-tyre" element= {<AddTyrePage/>}/>
+      </Route>
       <Route path="/login" element= {user ? <Navigate to="/" replace/> : <LoginForm onLogin={setUser}/>}/>
       <Route path="/signup" element= {user ? <Navigate to="/" replace/> : <SignUpForm onSignUp={setUser}/>}/>
-      <Route path="/search" element= {user ? <SearchPage/>: <Navigate to="/" replace/>}/>
-      <Route path="/tyre-stock/tyre/:tyreId" element= {user ? <TyreStockPage/>: <Navigate to="/" replace/>}/>
-      <Route path="/create-tyre" element= {user ? <AddTyrePage/>: <Navigate to="/" replace/>}/>
       <Route path="*" element= {<Navigate to="/" replace/>}/>
     </Routes>
   )
