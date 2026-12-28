@@ -37,7 +37,7 @@ export function SignUpForm({onSignUp}: SignUpProps) {
             });
             if(!res.ok) {
                 const data = await res.json();
-                setError(typeof data.detail === "string" ? data.detail : "Sign up failed");
+                setError(typeof data.detail === "string" ? data.detail : "Username must be 4-24 characters and password 8-128 characters");
                 return
             };
             const data: User = await res.json();
@@ -53,15 +53,17 @@ export function SignUpForm({onSignUp}: SignUpProps) {
             <form onSubmit={handleSubmit}>
                 <div>
                     <label htmlFor="username">Username</label>
-                    <input id="username" autoComplete="username" type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} />               
+                    <input required id="username" autoComplete="username" minLength={4} maxLength={24} type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} />      
+                    <p>Username must be 4-24 characters in length</p>         
                 </div>
                 <div>
                     <label htmlFor="password">Password</label>
-                    <input id="password" autoComplete="new-password" type="password" placeholder="Password" value={pw} onChange={(e) => setPw(e.target.value)} />
+                    <input required id="password" autoComplete="new-password" minLength={8} maxLength={128} type="password" placeholder="Password" value={pw} onChange={(e) => setPw(e.target.value)} />
+                    <p>Password must be 8-128 characters in length</p>
                 </div>
                 <div>
                     <label htmlFor="confirm-password">Confirm Password</label>
-                    <input id="confirm-password" autoComplete="new-password" type="password" placeholder="Confirm Password" value={confirmPw} onChange={(e) => setConfirmPw(e.target.value)} />
+                    <input required id="confirm-password" autoComplete="new-password" type="password" placeholder="Confirm Password" value={confirmPw} onChange={(e) => setConfirmPw(e.target.value)} />
                 </div>
                 <button type="submit">Sign Up</button>
             </form>
