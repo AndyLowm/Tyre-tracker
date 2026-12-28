@@ -15,16 +15,17 @@ Requires Python 3.14 and [uv](https://docs.astral.sh/uv/).
 - All tests: `uv run pytest -v`
 - Single test: `uv run pytest tests/test_add_stock.py::test_name -v`
 
-Tailwind (v4, standalone CLI via `pytailwindcss`, no Node). Source is `app/static/css/input.css`; `output.css` is gitignored and must be built:
-- Dev (run alongside the server): `uv run tailwindcss -i app/static/css/input.css -o app/static/css/output.css --watch`
-- Production: same command with `--minify`
-- If the first run fails with `CERTIFICATE_VERIFY_FAILED` while downloading the binary, prefix with `SSL_CERT_FILE=/etc/ssl/cert.pem`.
+Frontend (React + TypeScript, Vite, in `frontend/`; run these from that folder):
+- Install: `npm install`
+- Dev server: `npm run dev` (proxies `/api` to `localhost:8000`, so run the FastAPI server alongside it)
+- Type-check and build: `npm run build` (output in `frontend/dist`, gitignored)
+- Lint: `npm run lint`
 
-`Settings` (`app/dependencies/config.py`) requires `DATABASE_URL`, `JWT_KEY` and `JWT_ALGO` in `.env` at import time, so tests also need `.env`. No linter is configured.
+`Settings` (`app/dependencies/config.py`) requires `DATABASE_URL`, `JWT_KEY` and `JWT_ALGO` in `.env` at import time, so tests also need `.env`. No Python linter is configured.
 
 ## Architecture
 
-FastAPI + SQLModel API for tracking tyre stock across named locations, multi-account. Postgres via docker compose for dev; Supabase planned for production. There is a small Jinja2/htmx front end (`routers/views.py`, `app/templates`), which is hidden from the OpenAPI schema.
+FastAPI + SQLModel API for tracking tyre stock across named locations, multi-account. Postgres via docker compose for dev; Supabase planned for production. The front end is a React single-page app in `frontend/` that talks to the JSON routes under `/api`; FastAPI serves no HTML pages of its own.
 
 Layering: `routers/` → `services/` → `models/` (schemas in `schemas/`).
 

@@ -20,7 +20,7 @@ def log_failed_login(request: Request) -> None:
     }
     logger.warning(msg=json.dumps(client_data))
 
-def set_auth_cookie(response: Response, acc_id: int) -> str:
+def set_auth_cookie(response: Response, acc_id: int) -> None:
     jwt_expire = timedelta(minutes=60)
     token = gen_token(payload={"sub": str(acc_id)}, exp_delta=jwt_expire)
     response.set_cookie(
@@ -31,7 +31,6 @@ def set_auth_cookie(response: Response, acc_id: int) -> str:
         httponly=True,
         secure=env.cookie_secure,
     )
-    return token
 
 def clear_auth_cookie(response: Response) -> None:
     response.delete_cookie(
