@@ -1,4 +1,4 @@
-from pydantic import BaseModel, NonNegativeInt
+from pydantic import BaseModel, NonNegativeInt, PositiveInt
 from typing import Annotated
 from sqlmodel import SQLModel, Field
 from decimal import Decimal
@@ -57,5 +57,5 @@ class TyreInventoryPublic(TyreBase):
 class StockMove(BaseModel):
     from_loc: normalised_string
     to_loc: normalised_string
-    amount: int
+    amount: PositiveInt
 
