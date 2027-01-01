@@ -230,6 +230,7 @@ def remove_stock_master(
         select(models.StockLocation)
         .where(models.StockLocation.tyre_id == tyre_id)
         .where(models.StockLocation.acc_id == acc_id)
+        .order_by(models.StockLocation.id)
         .with_for_update()
     ).all()
 
@@ -337,7 +338,7 @@ def move_stock(session: Session, tyre_id: int, acc_id: int, payload: schemas.Sto
     statement = statement.where(
         (models.StockLocation.acc_id == acc_id) & (models.StockLocation.tyre_id == tyre_id)
         )
-    statement = statement.where(models.StockLocation.location_name.in_( (payload.from_loc, payload.to_loc) ))
+    statement = statement.where(models.StockLocation.location_name.in_( (payload.from_loc, payload.to_loc) )).order_by(models.StockLocation.id).with_for_update()
     locations_data = session.exec(statement).all()
     if len(locations_data) < 2:
         raise LocationError("Invalid locations")
