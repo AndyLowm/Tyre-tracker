@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import './App.css'
 import { LoginForm } from './pages/LoginFormPage'
 import { Home } from './pages/HomePage';
 import { SignUpForm } from './pages/SignUpFormPage';
@@ -9,6 +8,7 @@ import { SearchPage } from './pages/SearchPage';
 import { TyreStockPage } from './pages/TyreStockPage';
 import { AddTyrePage } from './pages/AddTyrePage';
 import { RequireAuth } from './components/RequireAuth';
+import { AppLayout } from './components/AppLayout';
 
 function App() {
   const [user, setUser] = useState<string | null>(null);
@@ -49,10 +49,12 @@ function App() {
   return (
     <Routes>
       <Route element={<RequireAuth user={user}/>}>
-        <Route path="/" element= {<Home user={user!} onLogout={handleLogout}/>}/>
-        <Route path="/search" element= {<SearchPage/>}/>
-        <Route path="/tyre-stock/tyre/:tyreId" element= {<TyreStockPage/>}/>
-        <Route path="/create-tyre" element= {<AddTyrePage/>}/>
+        <Route element={<AppLayout user={user!} onLogout={handleLogout}/>} >
+          <Route path="/" element= {<Home />}/>
+          <Route path="/search" element= {<SearchPage/>}/>
+          <Route path="/tyre-stock/tyre/:tyreId" element= {<TyreStockPage/>}/>
+          <Route path="/create-tyre" element= {<AddTyrePage/>}/>
+        </Route>
       </Route>
       <Route path="/login" element= {user ? <Navigate to="/" replace/> : <LoginForm onLogin={setUser}/>}/>
       <Route path="/signup" element= {user ? <Navigate to="/" replace/> : <SignUpForm onSignUp={setUser}/>}/>

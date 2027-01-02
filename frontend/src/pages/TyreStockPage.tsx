@@ -49,7 +49,7 @@ export function TyreStockPage () {
     return (
         <>
         <div>
-            <h1>{tyreStock.make} {tyreStock.model}</h1>
+            <h1 className="text-3xl font-bold text-brand">{tyreStock.make} {tyreStock.model}</h1>
             <p>{tyreStock.width}/{tyreStock.aspect_ratio} R{tyreStock.rim} {tyreStock.speed_rating}</p>
             <p>{tyreStock.total_stock} In Stock</p>
             {Object.entries(tyreStock.stock_locations).map(([loc, amount]) => {

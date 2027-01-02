@@ -1,17 +1,8 @@
-import { Link } from "react-router";
 
-interface HomeProps {
-    user: string;
-    onLogout: ()=> void
-}
-
-export function Home({user, onLogout}: HomeProps) {
+export function Home() {
     return (
-        <>
-            <p>{user}</p> 
-            <Link to={"/search"}>Search Tyres</Link>
-            <Link to={"/create-tyre"}>Create Tyre</Link>
-            <button onClick={onLogout}>Log Out</button>
-        </>
+        <div id="home-page">
+            <h2>Homepage</h2>
+        </div>
     )
 }
