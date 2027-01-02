@@ -16,7 +16,7 @@ up.
 ## Features
 - Add tyres and stock across named locations
 - Weighted-average cost price recalculated when new stock arrives
-- Move stock between locations; remove stock with validation (API only for now)
+- Move stock between locations; remove stock with validation
 - Search by make, model and size
 - Multi-account: each account only sees its own stock and prices
 - JWT cookie auth with Argon2 password hashing
@@ -71,9 +71,9 @@ uv run pytest -v
 ## Roadmap
 - [x] Postgres, database constraints and migrations (Alembic)
 - [x] React front end: auth, search, add tyres and stock
-- [ ] Remove and move stock in the front end
+- [x] Remove and move stock in the front end
 - [ ] Front end styling
-- [ ] More tests (move stock, account isolation, row locking)
+- [ ] More tests (account isolation, row locking)
 - [ ] Supabase for production
 - [ ] Deployment
 - [ ] Rate limiting on login
